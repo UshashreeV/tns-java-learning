@@ -1,0 +1,53 @@
+# Placement Management System
+A RESTful API built with Spring Boot for managing placement records with complete CRUD functionality, integrated with PostgreSQL for persistent data management.
+
+## Overview
+This project implements a full-featured placement management system using a layered architecture (Controller-Service-Repository-Entity) that follows Spring Boot best practices. The system handles complex primary key sequencing and provides robust error handling for production-grade reliability.
+
+## Tech Stack
+- Java
+- Spring Boot
+- Spring Data JPA
+- Hibernate ORM
+- PostgreSQL
+- Maven
+- Postman (for API testing)
+
+## Architecture
+- **Controller Layer** – Handles HTTP requests and routing using Spring annotations (@RequestBody, @PathVariable)
+- **Service Layer** – Contains business logic and data validation
+- **Repository Layer** – Manages database operations via Spring Data JPA
+- **Entity Layer** – Defines the data model with proper sequencing strategies
+
+## API Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/placement` | Retrieve all placements |
+| POST | `/api/v1/placement` | Create a new placement record |
+| PUT | `/api/v1/placement/{placementId}` | Update an existing placement |
+| DELETE | `/api/v1/placement/{placementId}` | Delete a placement record |
+
+## Sample Request Body
+```json
+{
+    "studentId": 1,
+    "companyName": "Tech Corp",
+    "position": "Software Engineer",
+    "salary": 500000,
+    "placementDate": "2024-01-15"
+}
+```
+
+## Setup
+1. Clone the repository
+2. Create a PostgreSQL database named `placement`
+3. Configure database credentials in `src/main/resources/application.properties`
+4. Run: `./mvnw spring-boot:run`
+5. API available at `http://localhost:8080/api/v1/placement`
+
+## Key Implementation Details
+- **Scalable Architecture** – Layered design ensures separation of concerns and maintainability
+- **Primary Key Sequencing** – Custom @SequenceGenerator configuration handles automatic sequence generation
+- **Error Handling** – Defensive error handling using Java's Optional and orElseThrow()
+- **Data Persistence** – Spring Data JPA and Hibernate ORM for efficient mapping
+- **JSON Processing** – Dynamic JSON payload handling using
